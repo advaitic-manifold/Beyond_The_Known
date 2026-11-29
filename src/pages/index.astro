@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { About, Hero } from '../components/sections/Intro';
+import { Research } from '../components/sections/Research';
+import { Fits, Latent, Models, Sentinel } from '../components/sections/Instruments';
+import { Projects, Publications, Skills } from '../components/sections/Catalogue';
+import { Contact, CvSummary, Experience, Timeline } from '../components/sections/Record';
+import SentinelLab from '../components/islands/SentinelLab';
+import FitsViewer from '../components/islands/FitsViewer';
+import ArchitectureExplorer from '../components/islands/ArchitectureExplorer';
+import LatentExplorer from '../components/islands/LatentExplorer';
+import ProjectGalaxy from '../components/islands/ProjectGalaxy';
+import PublicationExplorer from '../components/islands/PublicationExplorer';
+import SkillGraph from '../components/islands/SkillGraph';
+import ResearchTimeline from '../components/islands/ResearchTimeline';
+import ContactForm from '../components/islands/ContactForm';
+---
+<Base>
+  <Hero />
+  <About />
+  <Research />
+  <Sentinel><SentinelLab client:idle /></Sentinel>
+  <Fits><FitsViewer client:idle /></Fits>
+  <Models><ArchitectureExplorer client:idle /></Models>
+  <Latent><LatentExplorer client:idle /></Latent>
+  <Projects><ProjectGalaxy client:idle /></Projects>
+  <Publications><PublicationExplorer client:idle /></Publications>
+  <Skills><SkillGraph client:idle /></Skills>
+  <Experience />
+  <Timeline><ResearchTimeline client:idle /></Timeline>
+  <CvSummary />
+  <Contact><ContactForm client:idle /></Contact>
+</Base>

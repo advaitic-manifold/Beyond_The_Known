@@ -1,0 +1,29 @@
+/* Design tokens. Colour carries meaning: the four spectral hues identify research areas. */
+:root {
+  --field: #070b18;          /* deep sky */
+  --plate: #0b1126;          /* photographic plate blue */
+  --panel: rgb(12 19 41 / 0.88);
+  --line: rgb(143 165 215 / 0.22);
+  --line-strong: rgb(143 165 215 / 0.45);
+  --text: #e9e6dc;           /* starlight */
+  --muted: #a9b4cc;
+  --faint: #8791ad;
+  --accent: #e6bd78;         /* G-type gold: every interactive state */
+  --blue: #93b4ff;
+  --teal: #7fc8bd;
+  --rust: #e08a72;
+
+  --serif: 'STIX Two Text', 'STIXGeneral', Cambria, 'Times New Roman', serif;
+  --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step-small: 0.875rem;
+  --step-body: 1.0625rem;
+  --step-h3: 1.35rem;
+  --step-h2: clamp(2.1rem, 4.2vw, 3.4rem);
+  --step-h1: clamp(2.9rem, 7vw, 6.2rem);
+
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --header: 64px;
+  --radius: 3px;
+  color-scheme: dark;
+}

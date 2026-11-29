@@ -1,0 +1,61 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sections.css';
+import '../styles/instruments.css';
+import CosmosBackground from '../components/islands/CosmosBackground';
+import Cockpit from '../components/islands/Cockpit';
+import { SiteFooter, SiteHeader, StaticSky } from '../components/sections/Chrome';
+import { site } from '../data';
+import { href } from '../lib/url';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+
+const { title, description = site.profile.introduction, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.profile.name}` : `${site.profile.name} | ${site.profile.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Keep search engines away until the placeholder profile has been replaced.
+const hidden = noindex || !!site.profile.template;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="color-scheme" content="dark" />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <StaticSky />
+    <CosmosBackground client:load />
+    <div class="scrim" aria-hidden="true"></div>
+    <SiteHeader />
+    <Cockpit client:load />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest('[data-print]')) window.print();
+        // The mobile section menu closes once a destination is chosen.
+        if (target.closest('.menu a')) target.closest('details')?.removeAttribute('open');
+      });
+    </script>
+  </body>
+</html>

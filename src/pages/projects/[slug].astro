@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ProjectDetail } from '../../components/sections/ProjectDetail';
+import { site } from '../../data';
+
+export function getStaticPaths() {
+  return site.projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Base title={project.title} description={project.summary}>
+  <ProjectDetail id={project.id} />
+</Base>

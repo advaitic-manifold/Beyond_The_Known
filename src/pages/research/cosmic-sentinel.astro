@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Fits, Latent, Models, Sentinel } from '../../components/sections/Instruments';
+import SentinelLab from '../../components/islands/SentinelLab';
+import FitsViewer from '../../components/islands/FitsViewer';
+import ArchitectureExplorer from '../../components/islands/ArchitectureExplorer';
+import LatentExplorer from '../../components/islands/LatentExplorer';
+---
+<Base title="Cosmic Sentinel" description="An in-browser demonstration of an astronomical anomaly detection pipeline on synthetic data.">
+  <Sentinel standalone><SentinelLab client:load /></Sentinel>
+  <Models><ArchitectureExplorer client:idle /></Models>
+  <Latent><LatentExplorer client:idle /></Latent>
+  <Fits><FitsViewer client:idle /></Fits>
+</Base>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { Publications } from '../components/sections/Catalogue';
+import PublicationExplorer from '../components/islands/PublicationExplorer';
+---
+<Base title="Publications">
+  <Publications standalone><PublicationExplorer client:load /></Publications>
+</Base>

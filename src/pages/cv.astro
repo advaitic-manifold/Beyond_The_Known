@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { CvActions, CvDocument } from '../components/sections/Record';
+---
+<Base title="Curriculum vitae">
+  <div class="cv-page">
+    <CvActions onCvPage />
+    <CvDocument />
+  </div>
+</Base>
