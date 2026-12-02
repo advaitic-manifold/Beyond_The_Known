@@ -3,12 +3,14 @@ import { site, areaById } from '../../data';
 import { constellationLayout } from '../../lib/layout';
 import { toBibtex } from '../../lib/bibtex';
 import { Template } from '../ui/Template';
+import { venueLine } from '../../lib/format';
 import type { Publication } from '../../data/types';
 
 export const TYPE_LABEL: Record<Publication['type'], string> = {
-  journal: 'Journal article', conference: 'Conference paper', preprint: 'Preprint', thesis: 'Thesis', 'in-preparation': 'In preparation',
+  journal: 'Journal article', conference: 'Conference paper', preprint: 'Preprint', thesis: 'Thesis', manuscript: 'Manuscript', 'in-preparation': 'In preparation',
 };
 const layout = constellationLayout(site.publications, site.areas);
+const typesPresent = Object.entries(TYPE_LABEL).filter(([k]) => site.publications.some((p) => p.type === k));
 
 export default function PublicationExplorer() {
   const [area, setArea] = useState('all');
@@ -40,7 +42,7 @@ export default function PublicationExplorer() {
     <div className="instrument">
       <div className="toolbar">
         <label>Research area<select value={area} onChange={(e) => setArea(e.target.value)}><option value="all">All areas</option>{site.areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
-        <label>Type<select value={type} onChange={(e) => setType(e.target.value)}><option value="all">All types</option>{Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+        <label>Type<select value={type} onChange={(e) => setType(e.target.value)}><option value="all">All types</option>{typesPresent.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <span role="status">{list.length} of {site.publications.length} shown</span>
       </div>
       <div className="split">
@@ -69,7 +71,8 @@ export default function PublicationExplorer() {
             <div className="detail" aria-live="polite">
               <h3>{shown.title} <Template show={shown.template} /></h3>
               <p>{shown.authors.join(', ')}</p>
-              <p>{[TYPE_LABEL[shown.type], shown.venue, shown.year].filter(Boolean).join(', ')}</p>
+              <p>{[TYPE_LABEL[shown.type], venueLine(shown)].filter(Boolean).join(', ')}</p>
+              {shown.status && <p><strong>Status:</strong> {shown.status}</p>}
               <p>Areas: {shown.areaIds.map((a) => areaById(a)?.name).filter(Boolean).join(', ') || 'not assigned'}</p>
               {shown.abstract && <p>{shown.abstract}</p>}
               <p className="link-row">
@@ -89,7 +92,7 @@ export default function PublicationExplorer() {
         {list.map((p) => (
           <li key={p.id} id={p.id}>
             <button type="button" aria-pressed={shown?.id === p.id} onClick={() => setSelected(p.id)}>{p.title}</button> <Template show={p.template} />
-            <span>{p.authors.join(', ')}. {[p.venue, p.year].filter(Boolean).join(', ')}. {TYPE_LABEL[p.type]}.</span>
+            <span>{p.authors.join(', ')}. {venueLine(p)}. {p.status ?? TYPE_LABEL[p.type]}.</span>
           </li>
         ))}
       </ol>

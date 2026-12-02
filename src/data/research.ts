@@ -1,29 +1,28 @@
 import type { ResearchArea } from './types';
 
-// Suggested areas based on the Cosmic Sentinel theme. Keep, edit or replace them.
 export const areas: ResearchArea[] = [
   {
-    id: 'transients', name: 'Transient and anomaly detection', spectral: 'B', template: true,
-    summary: 'Finding sources that appear, vanish or behave unexpectedly between observations, and separating them from artefacts.',
-    questions: ['Which residuals in a difference image are astrophysical?', 'How can rare classes be found without examples to train on?'],
-    methods: ['Image differencing', 'Outlier scoring', 'Injection and recovery tests'],
+    id: 'label-free', name: 'Label-free learning', spectral: 'B',
+    summary: 'Discovering groups and unusual cases without human annotation, with telescope images as demanding test data.',
+    questions: [],
+    methods: ['Self-supervised learning', 'Anomaly detection', 'Blind-spot denoising', 'Masked vision transformers'],
   },
   {
-    id: 'representation', name: 'Representation learning for sky surveys', spectral: 'F', template: true,
-    summary: 'Learning compact descriptions of images and light curves that stay useful across instruments and surveys.',
-    questions: ['What should a representation ignore: seeing, depth, detector?', 'When does a latent space preserve physical ordering?'],
-    methods: ['Self-supervised learning', 'Dimensionality reduction', 'Domain shift analysis'],
+    id: 'trustworthy', name: 'Trustworthy machine learning', spectral: 'G',
+    summary: 'Machine learning that is transparent, interpretable and trustworthy, evaluated through fair tests, calibration and well-founded error bars.',
+    questions: [],
+    methods: ['SHAP', 'Permutation importance', 'Probability calibration', 'Cross-validation'],
   },
   {
-    id: 'interpretability', name: 'Interpretable models for science', spectral: 'G', template: true,
-    summary: 'Making model behaviour inspectable enough for a scientist to agree or disagree with it.',
-    questions: ['Does an attention map explain a decision, or only accompany it?', 'Which diagnostics catch a model relying on the wrong cue?'],
-    methods: ['Attribution tests', 'Ablation studies', 'Calibration analysis'],
+    id: 'probabilistic', name: 'Probabilistic and continuous models', spectral: 'F',
+    summary: 'Probabilistic and continuous models, from flows to tensor networks, that stay reproducible run after run.',
+    questions: [],
+    methods: ['Flow matching', 'Neural fields', 'Matrix product states', 'Born machines'],
   },
   {
-    id: 'instruments', name: 'Scientific software and visualisation', spectral: 'M', template: true,
-    summary: 'Tools that make data, intermediate steps and uncertainty visible to the people who use them.',
-    questions: ['Can a reader retrace a result from raw pixels?', 'Which view makes a failure obvious?'],
-    methods: ['Reproducible pipelines', 'Interactive graphics', 'GPU computing'],
+    id: 'image-mathematics', name: 'Mathematics of images', spectral: 'M',
+    summary: 'Mathematical descriptions of images: entropy, spectra and geometry.',
+    questions: [],
+    methods: ['Free probability', 'Optimal transport', 'Fisher–Rao information geometry', 'Minkowski functionals'],
   },
 ];

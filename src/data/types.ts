@@ -10,9 +10,13 @@ export interface Profile extends Templated {
   location: string;
   headline: string;
   introduction: string;
+  /** Full professional summary, printed on the CV. */
+  summary: string;
   about: string[];
-  questions: string[];
+  interests: string[];
   principles: { title: string; text: string }[];
+  coursework: string[];
+  activities: { title: string; text: string }[];
   email: string;
   links: Link[];
   /** File inside /public, for example 'cv.pdf'. Leave empty to offer printing only. */
@@ -37,7 +41,8 @@ export interface Project extends Templated {
   id: string;
   title: string;
   areaIds: string[];
-  status: ProjectStatus;
+  /** Leave out if you would rather not state one. */
+  status?: ProjectStatus;
   summary: string;
   description: string[];
   /** Drawn as planets around the project's star. */
@@ -47,7 +52,7 @@ export interface Project extends Templated {
   flagship?: boolean;
 }
 
-export type PublicationType = 'journal' | 'conference' | 'preprint' | 'thesis' | 'in-preparation';
+export type PublicationType = 'journal' | 'conference' | 'preprint' | 'thesis' | 'manuscript' | 'in-preparation';
 
 export interface Publication extends Templated {
   id: string;
@@ -56,6 +61,8 @@ export interface Publication extends Templated {
   year: number | null;
   venue: string;
   type: PublicationType;
+  /** Where the work stands, for example 'Accepted' or 'Submitted'. */
+  status?: string;
   areaIds: string[];
   projectIds: string[];
   doi?: string;

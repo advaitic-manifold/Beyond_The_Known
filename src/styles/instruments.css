@@ -18,6 +18,7 @@
 .stage__flat text { fill: var(--muted); font-size: 14px; }
 .stage:has(.graph), .stage:has(.orbits) { overflow-x: auto; }
 .graph, .orbits { min-width: 640px; height: auto; }
+.graph { min-width: 760px; }
 @media (max-width: 700px) { .stage:has(.stage__3d) .stage__flat text { font-size: 19px; } }
 @media (max-width: 700px) { .stage__flat.graph text, .stage__flat.orbits text { font-size: 18px; } .stage:has(.stage__3d) .stage__flat.stack text { font-size: 30px; } }
 

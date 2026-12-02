@@ -36,7 +36,6 @@ export function Skills({ children }: { children?: ReactNode }) {
         {site.clusters.map((c) => (
           <div key={c.id}>
             <h3>{c.name} <Template show={c.template} /></h3>
-            <p>{c.summary}</p>
             <ul>{c.skills.map((s) => <li key={s.id}>{s.name}<span>{s.note}</span></li>)}</ul>
           </div>
         ))}

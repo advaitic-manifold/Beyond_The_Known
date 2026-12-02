@@ -7,3 +7,8 @@ export function formatDate(date: string | null): string {
   const name = month ? MONTHS[Number(month) - 1] : undefined;
   return name ? `${name} ${year}` : year!;
 }
+
+/** Venue and year, without repeating a year the venue already names (for example 'CICON 2026'). */
+export function venueLine({ venue, year }: { venue: string; year: number | null }): string {
+  return [venue, year && !venue.includes(String(year)) ? year : null].filter(Boolean).join(', ');
+}

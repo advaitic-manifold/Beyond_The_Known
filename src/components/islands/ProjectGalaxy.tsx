@@ -45,13 +45,13 @@ export default function ProjectGalaxy() {
         <div>
           <ul className="pick-list">
             {projects.map((p) => (
-              <li key={p.id}><button type="button" aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}><span>{p.title}</span><small>{STATUS_LABEL[p.status]}</small></button></li>
+              <li key={p.id}><button type="button" aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}><span>{p.title}</span>{p.status && <small>{STATUS_LABEL[p.status]}</small>}</button></li>
             ))}
           </ul>
           <div className="detail" aria-live="polite">
             <h3>{project.title} <Template show={project.template} /></h3>
             <p>{project.summary}</p>
-            <p>{project.areaIds.map((a) => areaById(a)?.name).filter(Boolean).join(', ')}</p>
+            {project.areaIds.length > 0 && <p>{project.areaIds.map((a) => areaById(a)?.name).filter(Boolean).join(', ')}</p>}
             <a href={href(`/projects/${project.id}/`)}>Read about {project.title}</a>
           </div>
         </div>

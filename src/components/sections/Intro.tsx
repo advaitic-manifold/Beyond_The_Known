@@ -34,10 +34,14 @@ export function About() {
   return (
     <Section id="about" title="About" intro={p.about[0]}>
       {p.about.slice(1).map((text) => <p key={text}>{text}</p>)}
-      <h3>Questions I work on</h3>
-      <ul className="questions">{p.questions.map((q) => <li key={q}>{q}</li>)}</ul>
+      <h3>Research interests</h3>
+      <ul className="questions">{p.interests.map((q) => <li key={q}>{q}</li>)}</ul>
       <h3>How I work</h3>
       <dl className="principles">{p.principles.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}</dl>
+      {p.activities.length > 0 && <>
+        <h3>Achievements and activities</h3>
+        <dl className="principles">{p.activities.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}</dl>
+      </>}
     </Section>
   );
 }

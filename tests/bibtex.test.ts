@@ -31,3 +31,16 @@ test('exports BibTeX that parses back to the same fields', () => {
   const first = parseBibtex(SOURCE)[0]!;
   assert.deepEqual(parseBibtex(toBibtex(first))[0], first);
 });
+
+test('a manuscript is never exported as a published conference paper', () => {
+  const out = toBibtex({ id: 'm', title: 'T', authors: ['A. Author'], year: null, venue: 'Example Conference', type: 'manuscript', status: 'Submitted', areaIds: [], projectIds: [] });
+  assert.match(out, /^@unpublished\{m,/);
+  assert.doesNotMatch(out, /booktitle|journal/);
+  assert.match(out, /note = \{Submitted: Example Conference\}/);
+});
+
+test('an accepted paper keeps its status in the export', () => {
+  const out = toBibtex({ id: 'a', title: 'T', authors: ['A. Author'], year: 2026, venue: 'Example Conference', type: 'conference', status: 'Accepted', areaIds: [], projectIds: [] });
+  assert.match(out, /booktitle = \{Example Conference\}/);
+  assert.match(out, /note = \{Accepted\}/);
+});

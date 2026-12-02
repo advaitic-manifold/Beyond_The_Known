@@ -1,34 +1,49 @@
 import type { Profile } from './types';
 
-// EDIT FIRST. Replace every value here with your own, then delete `template: true`.
 export const profile: Profile = {
-  template: true,
-  name: 'Your Name',
-  role: 'Researcher in astronomy and machine learning',
-  affiliation: 'Your institution',
-  location: 'Your city',
-  headline: 'A research universe, mapped',
+  name: 'Manav Patel',
+  role: 'Machine learning, deep learning and data engineering',
+  affiliation: 'B.Tech Information Technology, Silver Oak University',
+  location: 'Ahmedabad, Gujarat, India',
+  headline: 'Machine learning that anyone can verify',
   introduction:
-    'Research on finding unusual things in astronomical data, and on building models that can show the evidence behind what they flag.',
+    'I am an Information Technology graduate who designs machine learning systems that behave consistently and can be verified, using cancer patient records and telescope images as real-world test data.',
+  summary:
+    'I am an Information Technology graduate (B.Tech, CGPA 9.22/10, no backlogs across eight semesters) who designs machine learning systems that behave consistently and can be verified by anyone. Over the past year I have authored five research papers, drawing on cancer patient records and telescope images as demanding, real-world test data. I worked as a faculty-supervised Undergraduate Researcher at Silver Oak University on a paper accepted at CICON 2026, reviewed submissions for AusDM 2026, and completed a Data Scientist internship at Zolvac Technologies. My core strength is engineering: well-structured pipelines, rigorous testing, and results that others can reproduce with confidence.',
   about: [
-    'Use this paragraph to say what you study and why it matters to you. Two or three concrete sentences work better than a list of keywords.',
-    'Use this one for how you work: the data you use, the methods you trust, and how you check that a result is real.',
+    'I am an Information Technology graduate (B.Tech, CGPA 9.22/10, no backlogs across eight semesters) who designs machine learning systems that behave consistently and can be verified by anyone.',
+    'Over the past year I have authored five research papers, drawing on cancer patient records and telescope images as demanding, real-world test data. I worked as a faculty-supervised Undergraduate Researcher at Silver Oak University on a paper accepted at CICON 2026, reviewed submissions for AusDM 2026, and completed a Data Scientist internship at Zolvac Technologies.',
+    'My core strength is engineering: well-structured pipelines, rigorous testing, and results that others can reproduce with confidence.',
   ],
-  questions: [
-    'Which changes in the sky are astrophysical, and which come from the instrument or the processing?',
-    'What should a model show an astronomer before its flag is worth a follow-up observation?',
-    'How much of a learned representation reflects physics, and how much reflects the survey that produced the data?',
+  interests: [
+    'Machine learning that is transparent, interpretable and trustworthy',
+    'Label-free learning: discovering groups and unusual cases without human annotation',
+    'Rigorous evaluation through fair tests, calibration and well-founded error bars',
+    'Probabilistic and continuous models, from flows to tensor networks, that stay reproducible run after run',
+    'Mathematical descriptions of images: entropy, spectra and geometry',
+    'Reproducible research pipelines, from raw data to final results',
   ],
   principles: [
-    { title: 'Evidence before scores', text: 'A ranking is a prompt to look. Every flag should open onto the pixels and measurements behind it.' },
-    { title: 'Known truth first', text: 'Methods are tested on injected sources, where the right answer is known, before they meet real data.' },
-    { title: 'State the limits', text: 'Each result comes with the conditions under which it stops being reliable.' },
+    { title: 'Reproducible runs', text: 'Fixed random seeds, identical data splits and saved settings in every project, plus SHA-256 checksums of every input field in the observational-imaging papers.' },
+    { title: 'Clean test data', text: 'Scalers and other learned steps are fitted on training data only, and held-out sets are used for every reported likelihood.' },
+    { title: 'Numerical stability', text: 'Safeguards against division by zero, variance-stabilizing transforms for noisy images, and normalization checks (probabilities summing to 1 within about 10⁻¹⁵, statevector overlaps within 10⁻⁷).' },
+    { title: 'Rigorous testing', text: 'Stratified k-fold cross-validation, phase-randomized surrogate tests, perturbation-robustness rounds, ablation studies, and comparisons against baselines.' },
+    { title: 'Transparent records', text: 'Reloadable saved models (joblib), documented software versions, and logs that state exactly what was run.' },
   ],
-  email: '',
-  links: [
-    // { label: 'ORCID', url: 'https://orcid.org/0000-0000-0000-0000' },
-    // { label: 'GitHub', url: 'https://github.com/your-handle' },
-    // { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=...' },
+  coursework: [
+    'Data Structures', 'Database Management Systems', 'Analysis & Design of Algorithms', 'Operating Systems',
+    'Cloud Computing & Architecture', 'Cybersecurity', 'Artificial Intelligence with Machine Learning & Deep Learning',
+    'Advanced Business Analytics & Data Mining', 'Natural Language Processing', 'Big Data Analytics', 'Web Technology with UI/UX',
+    'Object-Oriented Programming with UML', 'DevOps in Cloud', 'Introduction to IoT',
   ],
-  cvPdf: '',
+  activities: [
+    { title: 'Academic', text: 'CGPA 9.22/10 with no backlogs across all 8 semesters.' },
+    { title: 'Research', text: 'Authored five papers: one accepted at CICON 2026, one selected for ICAIRA 2026 and submitted to BASE 2026, three as manuscripts.' },
+    { title: 'Academic service', text: 'Faculty-supervised Undergraduate Researcher at Silver Oak University (CICON 2026 paper); Conference Paper Reviewer for AusDM 2026 (September 2026).' },
+    { title: 'Sports', text: 'Active multi-sport player. Represented Nirma Vidyavihar at district-level basketball during secondary school, winning several matches; served as Vice-Captain of the Under-15 basketball team and Captain of the Yellow House team.' },
+    { title: 'Martial arts', text: 'Karate, blue belt, with gold, silver and bronze medals won at district and state level.' },
+  ],
+  email: 'advaitic.manifold@gmail.com',
+  links: [{ label: 'GitHub', url: 'https://github.com/advaitic-manifold' }],
+  cvPdf: 'Manav_Patel_CV.pdf',
 };

@@ -7,26 +7,27 @@ export interface GraphLink { source: string; target: string; weight: number }
 export interface SkillGraphData {
   width: number; height: number;
   nodes: GraphNode[]; links: GraphLink[];
-  clusters: { id: string; name: string; x: number; y: number; r: number }[];
+  clusters: { id: string; name: string; x: number; y: number; r: number; labelY: number }[];
 }
 
-/** Deterministic layout: each cluster on a ring, its skills evenly around it. */
+/** Deterministic layout: each cluster on a ring under its title, skills evenly around it from the top. */
 export function skillGraph(clusters: readonly SkillCluster[], projects: readonly Project[]): SkillGraphData {
-  const width = 960, height = 640;
-  const columns = clusters.length > 1 ? 2 : 1;
+  // Five or more clusters need a third column to stay readable without growing taller.
+  const columns = clusters.length > 4 ? 3 : clusters.length > 1 ? 2 : 1;
+  const width = columns === 3 ? 1120 : 960, height = 640;
   const rows = Math.max(1, Math.ceil(clusters.length / columns));
   const nodes: GraphNode[] = [];
   const centres = clusters.map((c, i) => {
     const x = (width / columns) * ((i % columns) + 0.5);
-    const y = (height / rows) * (Math.floor(i / columns) + 0.5);
-    const r = Math.min(width / columns, height / rows) * 0.32;
-    const start = (hashString(c.id) % 360) * (Math.PI / 180);
+    // Shifted down to leave the top of each cell for the cluster title.
+    const y = (height / rows) * (Math.floor(i / columns) + 0.5) + 16;
+    const r = Math.min(width / columns, height / rows) * 0.29;
     c.skills.forEach((s, k) => {
-      const a = start + (k / c.skills.length) * Math.PI * 2;
+      const a = -Math.PI / 2 + (k / c.skills.length) * Math.PI * 2;
       // Horizontal stretch leaves room for labels.
-      nodes.push({ id: s.id, name: s.name, cluster: c.id, x: round2(x + Math.cos(a) * r * 1.35), y: round2(y + Math.sin(a) * r) });
+      nodes.push({ id: s.id, name: s.name, cluster: c.id, x: round2(x + Math.cos(a) * r * 1.3), y: round2(y + Math.sin(a) * r) });
     });
-    return { id: c.id, name: c.name, x: round2(x), y: round2(y), r: round2(r) };
+    return { id: c.id, name: c.name, x: round2(x), y: round2(y), r: round2(r), labelY: round2(y - r - 38) };
   });
   const present = new Set(nodes.map((n) => n.id));
   const weights = new Map<string, GraphLink>();

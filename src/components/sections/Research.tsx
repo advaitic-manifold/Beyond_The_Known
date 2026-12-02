@@ -33,8 +33,8 @@ export function Research() {
                 <h3>{area.name} <Template show={area.template} /></h3>
                 <p>{area.summary}</p>
                 <details>
-                  <summary>Questions, methods and projects</summary>
-                  <ul>{area.questions.map((q) => <li key={q}>{q}</li>)}</ul>
+                  <summary>{area.questions.length > 0 ? 'Questions, methods and projects' : 'Methods and projects'}</summary>
+                  {area.questions.length > 0 && <ul>{area.questions.map((q) => <li key={q}>{q}</li>)}</ul>}
                   <p>Methods: {area.methods.join(', ')}.</p>
                   {projects.length > 0 && <p>Projects: {projects.map((p, k) => <span key={p.id}>{k > 0 && ', '}<a href={href(`/projects/${p.id}/`)}>{p.title}</a></span>)}</p>}
                 </details>

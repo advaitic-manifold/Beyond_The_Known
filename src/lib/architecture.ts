@@ -10,7 +10,7 @@ export interface ModelLayer {
   description: string;
 }
 
-/** Reference design for Cosmic Sentinel. Shapes are derived so they cannot drift apart. */
+/** Illustrative design for the teaching demonstration. Shapes are derived so they cannot drift apart. */
 export function modelShapes(c: ModelConfig): ModelLayer[] {
   const factor = 2 ** c.stages.length;
   if (c.size % factor !== 0) throw new Error(`Input size ${c.size} must be divisible by ${factor}.`);

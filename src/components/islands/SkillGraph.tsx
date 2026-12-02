@@ -21,7 +21,7 @@ export default function SkillGraph() {
     <div className="instrument">
       <div className="stage">
         <svg className="stage__flat graph" viewBox={`0 0 ${graph.width} ${graph.height}`} role="group" aria-label="Knowledge clusters">
-          {graph.clusters.map((c) => <g key={c.id} className="cluster"><ellipse cx={c.x} cy={c.y} rx={c.r * 1.6} ry={c.r * 1.2} /><text x={c.x} y={c.y + 5} textAnchor="middle">{c.name}</text></g>)}
+          {graph.clusters.map((c) => <g key={c.id} className="cluster"><ellipse cx={c.x} cy={c.y} rx={c.r * 1.6} ry={c.r * 1.2} /><text x={c.x} y={c.labelY} textAnchor="middle">{c.name}</text></g>)}
           {graph.links.map((l) => {
             const on = focus === l.source || focus === l.target;
             return <line key={`${l.source}-${l.target}`} className={focus ? (on ? 'is-on' : 'is-dim') : ''} strokeWidth={0.7 + l.weight * 0.6}
@@ -42,7 +42,7 @@ export default function SkillGraph() {
         {skill ? (
           <>
             <h3>{skill.name}</h3><p>{skill.note}</p>
-            <p>{uses.length ? <>Used in: {uses.map((p, i) => <span key={p.id}>{i > 0 && ', '}<a href={href(`/projects/${p.id}/`)}>{p.title}</a></span>)}</> : 'Not yet linked to a listed project.'}</p>
+            <p>{uses.length ? <>Used in: {uses.map((p, i) => <span key={p.id}>{i > 0 && ', '}<a href={href(`/projects/${p.id}/`)}>{p.title}</a></span>)}</> : 'No project on this site is linked to this skill.'}</p>
           </>
         ) : <p>Point at or select a skill to see which projects use it.</p>}
       </div>

@@ -73,10 +73,13 @@ export function parseBibtex(source: string): Publication[] {
 }
 
 export function toBibtex(p: Publication): string {
-  const kind = { journal: 'article', conference: 'inproceedings', preprint: 'misc', thesis: 'phdthesis', 'in-preparation': 'unpublished' }[p.type];
-  const venueKey = { journal: 'journal', conference: 'booktitle', preprint: 'howpublished', thesis: 'school', 'in-preparation': 'howpublished' }[p.type];
+  const kind = { journal: 'article', conference: 'inproceedings', preprint: 'misc', thesis: 'phdthesis', manuscript: 'unpublished', 'in-preparation': 'unpublished' }[p.type];
+  const venueKey = { journal: 'journal', conference: 'booktitle', preprint: 'howpublished', thesis: 'school', manuscript: 'note', 'in-preparation': 'howpublished' }[p.type];
+  // A manuscript has no venue of publication, so its status and intended venue go in a note.
+  const manuscript = p.type === 'manuscript';
+  const venue = manuscript ? [p.status, p.venue].filter(Boolean).join(': ') : p.venue;
   const fields: [string, string | number | null | undefined][] = [
-    ['title', p.title], ['author', p.authors.join(' and ')], [venueKey, p.venue], ['year', p.year],
+    ['title', p.title], ['author', p.authors.join(' and ')], [venueKey, venue], ['year', p.year], ['note', manuscript ? undefined : p.status],
     ['doi', p.doi], ['eprint', p.arxiv], ['url', p.url], ['abstract', p.abstract],
   ];
   const body = fields.filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `  ${k} = {${v}}`).join(',\n');

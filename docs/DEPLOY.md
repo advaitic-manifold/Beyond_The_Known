@@ -26,8 +26,9 @@
 
 ## Before sharing the address
 
-- [ ] `profile.ts` is yours and its `template: true` line is removed
-- [ ] `npm run placeholders` shows nothing you did not intend, or `showTemplates` is `false`
+- [ ] You are happy for the email address and school results to be public
+- [ ] Paper statuses are current, and co-authors are content with what the site says
+- [ ] The two demonstration links and **Download PDF** work
 - [ ] Email and links are correct
 - [ ] Every claim and publication is accurate
 - [ ] Lighthouse or a similar audit run on the live site

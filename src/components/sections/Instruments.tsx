@@ -11,8 +11,9 @@ export function Sentinel({ children, standalone }: { children?: ReactNode; stand
     <Section id="sentinel" title="Cosmic Sentinel" layout="wide" headingLevel={standalone ? 1 : 2}
       intro={project?.summary ?? 'A pipeline for finding unusual changes in astronomical images and showing the evidence for each.'}>
       <p className="section__note">
-        <Template show={project?.template} /> Follow one pair of exposures from raw pixels to an interpretation.
-        {!standalone && <> The <a href={href('/research/cosmic-sentinel/')}>full laboratory page</a> adds the written method.</>}
+        <Template show={project?.template} /> The interactive pipeline here is a separate teaching demonstration on synthetic data. Its fixed filters and untrained attention are not the method of the Cosmic Sentinel manuscript, and it reproduces none of its results.
+        {project && <> <a href={href(`/projects/${project.id}/`)}>Read about the research framework</a>.</>}
+        {!standalone && <> The <a href={href('/research/cosmic-sentinel/')}>demonstration page</a> adds the written method.</>}
       </p>
       {standalone && <h2 className="sr-only">Interactive pipeline</h2>}
       {children}
@@ -20,7 +21,7 @@ export function Sentinel({ children, standalone }: { children?: ReactNode; stand
         <summary>The method in text</summary>
         <ol>{SENTINEL_STAGES.map((s) => <li key={s.id}><h3>{s.title}</h3><p>{s.text}</p><p>{s.scientific}</p></li>)}</ol>
         <h3>What this demonstration cannot show</h3>
-        <p>It has no trained model, uses synthetic images with idealised noise and point-spread function, and ranks patches within a single field. It therefore says nothing about completeness, false positive rate or performance on survey data.</p>
+        <p>It is not the research framework described on the project page. It has no trained model, uses synthetic images with idealised noise and point-spread function, and ranks patches within a single field. It therefore says nothing about completeness, false positive rate or performance on survey data.</p>
       </details>
     </Section>
   );
@@ -38,7 +39,7 @@ export function Fits({ children }: { children?: ReactNode }) {
 
 export function Models({ children }: { children?: ReactNode }) {
   return (
-    <Section id="models" title="Neural constellations" layout="wide" intro="The reference architecture behind Cosmic Sentinel, drawn as layers of linked stars.">
+    <Section id="models" title="Neural constellations" layout="wide" intro="An illustrative convolution and transformer design that goes with the teaching demonstration, drawn as layers of linked stars. It is not a model from the research papers.">
       {children}
     </Section>
   );

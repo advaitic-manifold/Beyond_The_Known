@@ -24,8 +24,8 @@ It was written in an environment without package downloads. The first GitHub Act
 the first real build, and nobody has seen the finished 3D sky. See
 [docs/TESTING.md](docs/TESTING.md) for what was checked and what to check after deploying.
 
-The content is placeholder. Entries labelled **Template** are empty slots, and the site asks
-search engines not to index it until you replace the profile.
+The content in `src/data/` comes from Manav Patel's CV. Search engines are allowed to index
+the site, and it publishes the email address and education details from that CV.
 
 ## Publish on GitHub Pages
 

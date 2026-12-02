@@ -266,7 +266,7 @@ export default function SentinelLab() {
 
   return (
     <div className="lab" ref={root}>
-      <p className="notice"><strong>Demonstration on synthetic data.</strong> Fixed filters and untrained attention. These outputs are not research results.</p>
+      <p className="notice"><strong>Teaching demonstration on synthetic data.</strong> Fixed filters and untrained attention, not the manuscript’s method. These outputs are not research results.</p>
       <div className="tabs" role="tablist" aria-label="Pipeline stages" onKeyDown={tabKey}>
         {SENTINEL_STAGES.map((s) => (
           <button key={s.id} id={`tab-${s.id}`} type="button" role="tab" aria-selected={s.id === stage} aria-controls="sentinel-panel"

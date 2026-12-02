@@ -35,3 +35,19 @@ test('orrery labels never overlap and stay on the plate, at desktop and phone te
 test('each planet sits on its own orbit', () => {
   for (const p of orreryLayout(7)) assert.ok(Math.abs(((p.x - 300) / p.rx) ** 2 + ((p.y - 220) / p.ry) ** 2 - 1) < 0.01);
 });
+
+test('skill and cluster labels never overlap with six clusters, at desktop and phone text sizes', () => {
+  const clusters = [6, 6, 5, 5, 4, 5].map((n, c) => ({
+    id: `c${c}`, name: 'Cluster title x', summary: '',
+    skills: Array.from({ length: n }, (_, k) => ({ id: `s${c}-${k}`, name: 'Fifteen chars x', note: '' })),
+  }));
+  const g = skillGraph(clusters, []);
+  for (const [size, title] of [[13.5, 18], [18, 18]] as const) {
+    const box = (x: number, y: number, h: number) => ({ left: x - (15 * h * 0.52) / 2, right: x + (15 * h * 0.52) / 2, top: y - h * 0.8, bottom: y + h * 0.2 });
+    const boxes = [...g.nodes.map((n) => box(n.x, n.y - 12, size)), ...g.clusters.map((c) => box(c.x, c.labelY, title))];
+    for (const [i, a] of boxes.entries()) {
+      assert.ok(a.left >= 0 && a.right <= g.width && a.top >= 0 && a.bottom <= g.height, `label ${i} leaves the plate at ${size}px`);
+      for (const [j, b] of boxes.entries()) if (j > i) assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, `labels ${i} and ${j} overlap at ${size}px`);
+    }
+  }
+});
